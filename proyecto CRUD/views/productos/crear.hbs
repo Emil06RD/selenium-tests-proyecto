@@ -1,0 +1,75 @@
+<div class="row justify-content-center">
+  <div class="col-md-6">
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-success text-white">
+        <h1 class="h5 mb-0">Crear Nuevo Producto</h1>
+      </div>
+      <div class="card-body p-4">
+
+        <!-- Mensaje de error de validación -->
+        {{#if error}}
+        <div class="alert alert-danger" id="mensaje-error" role="alert">
+          {{error}}
+        </div>
+        {{/if}}
+
+        <!-- Formulario de creación -->
+        <form action="/productos/create" method="POST" id="form-crear-producto">
+
+          <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre del Producto</label>
+            <input
+              type="text"
+              class="form-control"
+              id="nombre"
+              name="nombre"
+              placeholder="Ej: Laptop HP"
+              value="{{valores.nombre}}"
+              required
+            >
+          </div>
+
+          <div class="mb-3">
+            <label for="precio" class="form-label">Precio ($)</label>
+            <input
+              type="number"
+              class="form-control"
+              id="precio"
+              name="precio"
+              placeholder="Ej: 150.00"
+              step="0.01"
+              min="0.01"
+              value="{{valores.precio}}"
+              required
+            >
+          </div>
+
+          <div class="mb-3">
+            <label for="descripcion" class="form-label">Descripción</label>
+            <textarea
+              class="form-control"
+              id="descripcion"
+              name="descripcion"
+              rows="3"
+              placeholder="Descripción del producto..."
+              required
+            >{{valores.descripcion}}</textarea>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success" id="btn-guardar-producto">
+              Guardar Producto
+            </button>
+            <a href="/productos" class="btn btn-secondary" id="btn-cancelar">
+              Cancelar
+            </a>
+          </div>
+
+        </form>
+
+      </div>
+    </div>
+
+  </div>
+</div>

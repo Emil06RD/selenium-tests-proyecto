@@ -1,0 +1,70 @@
+<div class="row">
+  <div class="col-12">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h1 class="h3" id="titulo-productos">Lista de Productos</h1>
+      <a href="/productos/create" class="btn btn-success" id="btn-nuevo-producto">
+        + Nuevo Producto
+      </a>
+    </div>
+
+    <!-- Mensaje de éxito -->
+    {{#if mensaje}}
+    <div class="alert alert-success alert-dismissible" id="mensaje-exito" role="alert">
+      {{mensaje}}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {{/if}}
+
+    <!-- Mensaje de error -->
+    {{#if error}}
+    <div class="alert alert-danger alert-dismissible" id="mensaje-error" role="alert">
+      {{error}}
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    {{/if}}
+
+    <!-- Tabla de productos -->
+    {{#if productos.length}}
+    <table class="table table-bordered table-striped table-hover" id="tabla-productos">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Precio</th>
+          <th>Descripción</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each productos}}
+        <tr id="fila-producto-{{this.id}}">
+          <td>{{this.id}}</td>
+          <td id="nombre-{{this.id}}">{{this.nombre}}</td>
+          <td id="precio-{{this.id}}">${{this.precio}}</td>
+          <td id="descripcion-{{this.id}}">{{this.descripcion}}</td>
+          <td>
+            <a href="/productos/edit/{{this.id}}"
+               class="btn btn-warning btn-sm btn-editar"
+               id="btn-editar-{{this.id}}">
+              Editar
+            </a>
+            <a href="/productos/delete/{{this.id}}"
+               class="btn btn-danger btn-sm btn-eliminar"
+               id="btn-eliminar-{{this.id}}"
+               onclick="return confirm('¿Está seguro de eliminar este producto?')">
+              Eliminar
+            </a>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{else}}
+    <div class="alert alert-info" id="mensaje-sin-productos">
+      No hay productos registrados. <a href="/productos/create" id="link-crear-primero">Crear el primero</a>.
+    </div>
+    {{/if}}
+
+  </div>
+</div>

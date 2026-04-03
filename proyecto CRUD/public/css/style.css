@@ -1,0 +1,32 @@
+/* ── Estilos globales simples para CRUD App ── */
+
+body {
+  background-color: #f8f9fa;
+  font-family: Arial, sans-serif;
+}
+
+/* Espaciado general */
+main.container {
+  padding-bottom: 40px;
+}
+
+/* Tabla de productos */
+#tabla-productos th,
+#tabla-productos td {
+  vertical-align: middle;
+}
+
+/* Mensajes de alerta */
+.alert {
+  font-size: 0.95rem;
+}
+
+/* Botones en tabla */
+.btn-sm {
+  margin-right: 4px;
+}
+
+/* Card de login */
+.card {
+  border-radius: 8px;
+}

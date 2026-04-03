@@ -1,0 +1,40 @@
+<div class="row">
+  <div class="col-12">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 class="h3" id="titulo-dashboard">Dashboard</h1>
+      <span class="text-muted">Bienvenido, <strong>{{usuario.email}}</strong></span>
+    </div>
+
+    <div class="row">
+
+      <!-- Tarjeta: Gestión de Productos -->
+      <div class="col-md-4 mb-3">
+        <div class="card border-primary" id="card-productos">
+          <div class="card-body text-center">
+            <h5 class="card-title">📦 Gestión de Productos</h5>
+            <p class="card-text text-muted">
+              Crear, ver, editar y eliminar productos del sistema.
+            </p>
+            <a href="/productos" class="btn btn-primary" id="btn-ir-productos">
+              Ir a Productos
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta: Información del sistema -->
+
+
+    </div>
+
+    <!-- Accesos rápidos -->
+    <div class="mt-3">
+      <h5>Accesos Rápidos</h5>
+      <a href="/productos" class="btn btn-outline-primary me-2" id="btn-ver-productos">Ver Productos</a>
+      <a href="/productos/create" class="btn btn-outline-success me-2" id="btn-crear-producto">Crear Producto</a>
+      <a href="/logout" class="btn btn-outline-danger" id="btn-salir">Cerrar Sesión</a>
+    </div>
+
+  </div>
+</div>

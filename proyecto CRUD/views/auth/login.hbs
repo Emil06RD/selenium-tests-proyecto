@@ -1,0 +1,46 @@
+<div class="row justify-content-center mt-5">
+  <div class="col-md-5">
+
+    <div class="card shadow-sm">
+      <div class="card-header bg-primary text-white text-center">
+        <h1 class="h4 mb-0">Iniciar Sesión</h1>
+      </div>
+      <div class="card-body p-4">
+
+        <!-- Mensaje de error -->
+        {{#if error}}
+        <div class="alert alert-danger" id="mensaje-error" role="alert">
+          {{error}}
+        </div>
+        {{/if}}
+
+        <!-- Formulario de login -->
+        <form action="/login" method="POST" id="form-login">
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Correo Electrónico</label>
+            <input type="email" class="form-control" id="email" name="email" placeholder="admin@itla.com" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label">Contraseña</label>
+            <input type="password" class="form-control" id="password" name="password" placeholder="••••" required>
+          </div>
+
+          <div class="d-grid">
+            <button type="submit" class="btn btn-primary" id="btn-login">
+              Iniciar Sesión
+            </button>
+          </div>
+
+        </form>
+
+        <!-- Credenciales de prueba -->
+        <hr>
+
+
+      </div>
+    </div>
+
+  </div>
+</div>
